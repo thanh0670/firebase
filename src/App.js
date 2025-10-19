@@ -1,23 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
-
+import "./App.css";
+import { AuthProvider } from "./context/AuthContext.jsx";
+import { DataProvider } from "./context/DataContext.jsx";
+import { auth } from "./firebase/config.js";
+import MainRoute from "./routes/routes.js";
+import { BrowserRouter } from "react-router";
 function App() {
+  console.log(auth);
+  console.log("hello");
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <DataProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <MainRoute />
+          </BrowserRouter>
+        </AuthProvider>
+      </DataProvider>
     </div>
   );
 }
